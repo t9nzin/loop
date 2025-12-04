@@ -23,9 +23,9 @@ class Anime < ApplicationRecord
         where(genre: genre) if genre.present?
     }
 
-    # search by title
+    # search by title (case-insensitive)
     scope :search_title, ->(query) {
-        where("title LIKE ?", "%#{query}%") if query.present?
+        where("title ILIKE ?", "%#{query}%") if query.present?
     }
 
     private
