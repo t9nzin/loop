@@ -1,5 +1,5 @@
 TODO
-[] Add email verification to sign-ups 
+[] Add email verification to sign-ups (change to sendgrid later)
 [] Fix reviews anime selection dropdown to type + pick
 [] Fix search to work regardless of capitalization
 [] Fix slow loading between pages 

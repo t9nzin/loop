@@ -4,7 +4,13 @@
       <%= form.label :anime_id, "Anime", class: "block text-white font-semibold mb-2" %>
       <%= form.collection_select :anime_id, Anime.all, :id, :title,
         { prompt: "Select an anime" },
-        { class: form_input_classes } %>
+        {
+          class: form_input_classes,
+          data: {
+            controller: "searchable-select",
+            placeholder: "Search for an anime..."
+          }
+        } %>
     </div>
   <% else %>
     <p class="mb-4 text-center text-white">

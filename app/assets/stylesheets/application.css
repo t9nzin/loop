@@ -1,9 +1,3 @@
-/*
- * Your custom CSS file that supplements Tailwind -- 
- * both get loaded into your layout so you can use both Tailwind utilities
- * and your custom classes throughout your app. 
- */
-
 .glass-card {
   background: rgba(255, 255, 255, 0.15);
   backdrop-filter: blur(10px);
@@ -31,7 +25,6 @@
   transform: translateY(-8px);
 }
 
-/* Hide scrollbar but keep functionality */
 .scrollbar-hide {
   -ms-overflow-style: none;  /* IE and Edge */
   scrollbar-width: none;  /* Firefox */
@@ -39,4 +32,47 @@
 
 .scrollbar-hide::-webkit-scrollbar {
   display: none;  /* Chrome, Safari, Opera */
+}
+
+select.tomselected {
+  display: none !important;
+}
+
+.ts-wrapper {
+  width: 100% !important;
+}
+
+.ts-control {
+  width: 100% !important;
+  min-width: 300px !important;
+}
+
+.ts-control > input {
+  width: 100% !important;
+  min-width: 250px !important;
+}
+
+.ts-wrapper.single .ts-control .item {
+  border: none !important;
+  background: transparent !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.ts-wrapper.single.has-items:not(.dropdown-active) .ts-control > input {
+  display: none !important;
+}
+
+.ts-wrapper.single.dropdown-active .ts-control .item {
+  display: none !important;
+}
+
+.ts-dropdown {
+  max-height: 400px !important;
+  overflow-y: auto !important;
+}
+
+.ts-dropdown-content {
+  max-height: 400px !important;
+  overflow-y: auto !important;
 }
