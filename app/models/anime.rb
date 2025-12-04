@@ -1,0 +1,38 @@
+class Anime < ApplicationRecord
+    has_many :reviews, dependent: :destroy # dependent destroy -> when you delete an anime, Rails will also delete all its reviews automatically
+    has_many :watchlists, dependent: :destroy
+    has_many :favorites, dependent: :destroy
+    has_many :users, through: :watchlists
+
+    before_save :set_primary_genre
+
+    # rails "skinny controllers, fat models" principle
+    # keep all business, validation, and query logic in the model
+
+
+    # filter by genre
+    # scope = a predefined query you attach to a model so you can reuse it cleanly
+    # -> saves a db query in your model
+    # -> lets you call that query like a method
+    # -> keeps controllers clean
+
+    # ex: w/o scope: @animes = Anime.where(genre: "Action").order(:title)
+    # w/ a scope: scope :action, -> { where(genre: "Action").order(:title)}
+    # then in controller or views, write @animes = Anime.action
+    scope :with_genre, ->(genre) {
+        where(genre: genre) if genre.present?
+    }
+
+    # search by title
+    scope :search_title, ->(query) {
+        where("title LIKE ?", "%#{query}%") if query.present?
+    }
+
+    private
+
+    def set_primary_genre
+        if genres.present? && genres.is_a?(String)
+            self.genre = genres.split(',').first.strip
+        end
+    end
+end

@@ -1,0 +1,35 @@
+<div class="block h-full hover-jump relative">
+  <%= link_to anime_path(anime), class: "block h-full" do %>
+    <div class="glass-card rounded-3xl p-4 h-full flex flex-col transition-all">
+      <div class="relative mb-4">
+        <% if anime.cover_url.present? %>
+          <%= image_tag anime.cover_url, class: "w-full h-40 object-cover rounded-lg flex-shrink-0" %>
+        <% end %>
+
+        <% if user_signed_in? && defined?(@favorited_anime_ids) %>
+          <% in_favorite = @favorited_anime_ids.include?(anime.id) %>
+          <%= render "favorites/heart_button", anime: anime, in_favorite: in_favorite %>
+        <% end %>
+
+        <% if user_signed_in? && defined?(@watchlisted_anime_ids) %>
+          <% in_watchlist = @watchlisted_anime_ids.include?(anime.id) %>
+          <%= render "watchlists/heart_button", anime: anime, in_watchlist: in_watchlist %>
+        <% end %>
+      </div>
+
+      <h2 class="text-xl font-semibold mb-2 text-white line-clamp-2">
+        <%= anime.title %>
+      </h2>
+
+      <p class="text-white/90 mb-1 shrink-0">
+        <strong>Released:</strong> <%= anime.aired_from %>
+      </p>
+
+      <% if anime.synopsis.present? %>
+        <p class="text-white/80 text-sm line-clamp-3 grow">
+          <%= anime.synopsis %>
+        </p>
+      <% end %>
+    </div>
+  <% end %>
+</div>

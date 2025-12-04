@@ -1,0 +1,31 @@
+<div class="max-w-2xl mx-auto my-8 p-6 glass-card shadow-md rounded-lg">
+  <% if @anime.cover_url.present? %>
+    <div class="flex justify-center mb-4">
+      <%= image_tag @anime.cover_url, class: "w-32 h-48 object-cover rounded shadow" %>
+    </div>
+  <% end %>
+
+  <h1 class="text-white text-xl font-bold mb-2 text-center">
+    <%= @anime.title %>
+  </h1>
+
+  <% if @anime.aired_from.present? %>
+    <p class="text-white mb-4 text-center">
+      <strong>Released:</strong> <%= @anime.aired_from %>
+    </p>
+  <% end %>
+
+  <div class="mb-8 text-center">
+    <% if @anime.synopsis.present? %>
+        <div class="text-white/80 text-sm">
+          <%= simple_format(@anime.synopsis) %>
+        </div>
+    <% else %>
+      <p class="text-white italic">No description available.</p>
+    <% end %>
+  </div>
+
+  <div class="flex justify-center gap-6 pt-6 border-t border-gray-200">
+    <%= link_to "Back to Anime", animes_path, class: "glass-button text-white px-3 py-1 rounded hover:bg-gray-300 text-sm" %>
+  </div>
+</div>

@@ -1,0 +1,23 @@
+<%= link_to review_path(review), class: "block h-full hover-jump" do %>
+  <div class="glass-card rounded-3xl p-4 h-full flex flex-col hover:shadow-lg transition-all">
+    <% if review.anime.cover_url.present? %>
+      <%= image_tag review.anime.cover_url, class: "w-full h-40 object-cover rounded-lg mb-4 flex-shrink-0" %>
+    <% end %>
+
+    <h2 class="text-xl font-semibold mb-2 text-white line-clamp-2">
+      <%= review.anime.title %>
+    </h2>
+
+    <p class="text-white/70 text-xs mb-1 shrink-0">by <%= review.user.email %></p>
+
+    <p class="text-white/90 mb-1 shrink-0">
+      <strong>Rating:</strong> <%= review.rating %> / 5
+    </p>
+
+    <% if review.comment.present? %>
+      <p class="text-white/80 text-sm line-clamp-3 grow">
+        <%= review.comment %>
+      </p>
+    <% end %>
+  </div>
+<% end %>

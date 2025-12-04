@@ -1,0 +1,31 @@
+<%
+  use_card = local_assigns.fetch(:use_card, false)
+  icon_path = local_assigns[:icon_path]
+  button_text = local_assigns[:button_text]
+  button_url = local_assigns[:button_url]
+%>
+
+<% if use_card %>
+  <div class="glass-card rounded-3xl p-12 text-center">
+    <p class="text-white text-lg"><%= message %></p>
+  </div>
+<% else %>
+  <div class="flex flex-col items-center justify-center py-20">
+    <% if icon_path.present? %>
+      <svg class="w-16 h-16 mb-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="<%= icon_path %>"/>
+      </svg>
+    <% end %>
+
+    <p class="text-white text-lg mb-6"><%= message %></p>
+
+    <% if button_text.present? && button_url.present? %>
+      <%= link_to button_url, class: "glass-button px-6 py-3 rounded-full text-white font-medium hover:bg-white/30 transition-all inline-flex items-center gap-2" do %>
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+        </svg>
+        <%= button_text %>
+      <% end %>
+    <% end %>
+  </div>
+<% end %>

@@ -1,0 +1,31 @@
+<%= form_with model: review do |form| %>
+  <% if review.new_record? %>
+    <div class="mb-6">
+      <%= form.label :anime_id, "Anime", class: "block text-white font-semibold mb-2" %>
+      <%= form.collection_select :anime_id, Anime.all, :id, :title,
+        { prompt: "Select an anime" },
+        { class: form_input_classes } %>
+    </div>
+  <% else %>
+    <p class="mb-4 text-center text-white">
+      <strong>Anime:</strong> <%= review.anime.title %>
+    </p>
+  <% end %>
+
+  <div class="mb-6">
+    <%= form.label :rating, class: "block text-white font-semibold mb-2" %>
+    <%= form.number_field :rating, step: 0.1, min: 0, max: 5,
+      class: form_input_classes %>
+  </div>
+
+  <div class="mb-6">
+    <%= form.label :comment, class: "block text-white font-semibold mb-2" %>
+    <%= form.text_area :comment, rows: 5,
+      class: form_input_classes %>
+  </div>
+
+  <div class="flex justify-center space-x-2">
+    <%= form.submit class: "glass-button text-white text-center px-6 py-3 rounded-lg hover:bg-blue-700 font-regular" %>
+    <%= link_to "Cancel", reviews_path, class: "glass-button text-white text-center px-6 py-3 rounded-lg hover:bg-gray-300 font-regular" %>
+  </div>
+<% end %>

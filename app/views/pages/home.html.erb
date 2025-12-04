@@ -1,0 +1,111 @@
+<div class="relative z-10 container mx-auto px-4 py-8">
+  <!-- Watchlist Section -->
+  <div class="mb-8">
+    <h2 class="text-3xl font-light text-white mb-4">My Watchlist</h2>
+
+    <% if user_signed_in? %>
+      <% if @watchlisted_animes.any? %>
+        <% if @watchlisted_animes.size >= 5 %>
+          <!-- Carousel view for more than 4 items -->
+          <div data-controller="carousel" class="relative">
+            <!-- Previous Arrow -->
+            <button data-carousel-target="prevButton" data-action="click->carousel#scrollPrev" class="absolute left-0 top-1/2 -translate-y-1/2 z-10 glass-button p-3 rounded-full hover:bg-white/30 transition-all">
+              <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+              </svg>
+            </button>
+
+            <!-- Carousel Container -->
+            <div data-carousel-target="container" class="flex gap-6 overflow-x-auto scroll-smooth scrollbar-hide px-12">
+              <% @watchlisted_animes.each do |anime| %>
+                <div class="flex-none w-[calc(25%-1.125rem)]" style="min-width: 250px; max-width: 300px;">
+                  <%= render "animes/anime_card", anime: anime %>
+                </div>
+              <% end %>
+            </div>
+
+            <!-- Next Arrow -->
+            <button data-carousel-target="nextButton" data-action="click->carousel#scrollNext" class="absolute right-0 top-1/2 -translate-y-1/2 z-10 glass-button p-3 rounded-full hover:bg-white/30 transition-all">
+              <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+              </svg>
+            </button>
+          </div>
+        <% else %>
+          <!-- Grid view for 4 or fewer items -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+            <%= render partial: "animes/anime_card", collection: @watchlisted_animes, as: :anime %>
+          </div>
+        <% end %>
+      <% else %>
+        <div class="glass-card rounded-3xl p-8 text-center">
+          <svg class="w-16 h-16 text-white/50 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+          </svg>
+          <p class="text-white/70 mb-4">Your watchlist is empty</p>
+          <%= link_to "Browse Anime", animes_path, class: "glass-button px-6 py-3 rounded-full text-white font-medium hover:bg-white/30 transition-all inline-flex items-center gap-2" %>
+        </div>
+      <% end %>
+    <% else %>
+      <div class="glass-card rounded-3xl p-8 text-center">
+        <p class="text-white/70 mb-4">Sign in to create your watchlist</p>
+        <%= link_to "Sign In", new_user_session_path, class: "glass-button px-6 py-3 rounded-full text-white font-medium hover:bg-white/30 transition-all" %>
+      </div>
+    <% end %>
+  </div>
+
+  <!-- Favorites Section -->
+  <div class="mb-8">
+    <h2 class="text-3xl font-light text-white mb-4">Favourites</h2>
+
+    <% if user_signed_in? %>
+      <% if @favorited_animes.any? %>
+        <% if @favorited_animes.size >= 5 %>
+          <!-- Carousel view for more than 4 items -->
+          <div data-controller="carousel" class="relative">
+            <!-- Previous Arrow -->
+            <button data-carousel-target="prevButton" data-action="click->carousel#scrollPrev" class="absolute left-0 top-1/2 -translate-y-1/2 z-10 glass-button p-3 rounded-full hover:bg-white/30 transition-all">
+              <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+              </svg>
+            </button>
+
+            <!-- Carousel Container -->
+            <div data-carousel-target="container" class="flex gap-6 overflow-x-auto scroll-smooth scrollbar-hide px-12">
+              <% @favorited_animes.each do |anime| %>
+                <div class="flex-none w-[calc(25%-1.125rem)]" style="min-width: 250px; max-width: 300px;">
+                  <%= render "animes/anime_card", anime: anime %>
+                </div>
+              <% end %>
+            </div>
+
+            <!-- Next Arrow -->
+            <button data-carousel-target="nextButton" data-action="click->carousel#scrollNext" class="absolute right-0 top-1/2 -translate-y-1/2 z-10 glass-button p-3 rounded-full hover:bg-white/30 transition-all">
+              <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+              </svg>
+            </button>
+          </div>
+        <% else %>
+          <!-- Grid view for 4 or fewer items -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+            <%= render partial: "animes/anime_card", collection: @favorited_animes, as: :anime %>
+          </div>
+        <% end %>
+      <% else %>
+        <div class="glass-card rounded-3xl p-8 text-center">
+          <svg class="w-16 h-16 text-white/50 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+          </svg>
+          <p class="text-white/70 mb-4">No favorites yet</p>
+          <%= link_to "Browse Anime", animes_path, class: "glass-button px-6 py-3 rounded-full text-white font-medium hover:bg-white/30 transition-all inline-flex items-center gap-2" %>
+        </div>
+      <% end %>
+    <% else %>
+      <div class="glass-card rounded-3xl p-8 text-center">
+        <p class="text-white/70 mb-4">Sign in to create your favorites list</p>
+        <%= link_to "Sign In", new_user_session_path, class: "glass-button px-6 py-3 rounded-full text-white font-medium hover:bg-white/30 transition-all" %>
+      </div>
+    <% end %>
+  </div>
+</div>

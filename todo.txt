@@ -1,0 +1,19 @@
+TODO
+[] Add email verification to sign-ups 
+[] Fix reviews anime selection dropdown to type + pick
+[] Fix search to work regardless of capitalization
+[] Fix slow loading between pages 
+
+
+LATER TODO
+[] Add a recommendation engine based on watch list and favorites 
+
+| HTTP Verb | Path             | Controller Action | Named Route            |
+| --------- | ---------------- | ----------------- | ---------------------- |
+| GET       | /movies          | movies#index      | movies_path            |
+| GET       | /movies/new      | movies#new        | new_movie_path         |
+| POST      | /movies          | movies#create     | movies_path            |
+| GET       | /movies/:id      | movies#show       | movie_path(movie)      |
+| GET       | /movies/:id/edit | movies#edit       | edit_movie_path(movie) |
+| PATCH/PUT | /movies/:id      | movies#update     | movie_path(movie)      |
+| DELETE    | /movies/:id      | movies#destroy    | movie_path(movie)      |

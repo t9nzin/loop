@@ -1,0 +1,3 @@
+<%= turbo_stream.replace "favorite_button_#{@anime.id}" do %>
+  <%= render "favorites/heart_button", anime: @anime, in_favorite: false %>
+<% end %>

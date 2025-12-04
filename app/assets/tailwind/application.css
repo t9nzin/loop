@@ -1,0 +1,8 @@
+@import "tailwindcss";
+@tailwind utilities;
+
+/*
+ * Tailwind CSS entry point
+ * Imports TailwindCSS framework and utilities 
+ * Primarily just an entry point, 2 lines above are typically all we need
+ */ 

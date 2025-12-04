@@ -1,0 +1,37 @@
+<div class="relative z-10 max-w-2xl mx-auto my-8 p-6">
+  <div class="glass-card rounded-3xl p-8">
+    <% if @review.anime.cover_url.present? %>
+      <div class="flex justify-center mb-4">
+        <%= image_tag @review.anime.cover_url, class: "w-32 h-48 object-cover rounded shadow" %>
+      </div>
+    <% end %>
+
+    <h1 class="text-xl font-regular mb-2 text-center text-white">
+      <%= link_to @review.anime.title, anime_path(@review.anime), class: "hover:underline" %>
+    </h1>
+
+    <p class="text-white/90 mb-4 text-center">
+      <strong>Rating:</strong> <%= @review.rating %> / 5
+    </p>
+
+    <div class="mb-8 text-center">
+      <% if @review.comment.present? %>
+        <div class="text-white/80 text-sm">
+          <%= simple_format(@review.comment) %>
+        </div>
+      <% else %>
+        <p class="text-white/50 italic">No comment provided.</p>
+      <% end %>
+    </div>
+
+    <div class="flex justify-center gap-4 pt-6 border-t border-white/20">
+      <%= link_to "Back to Reviews", reviews_path, class: "glass-button px-4 py-2 rounded-full text-white hover:bg-white/30 transition-all text-sm" %>
+      <% if user_signed_in? && @review.user == current_user %>
+        <%= link_to "Edit Review", edit_review_path(@review), class: "glass-button px-4 py-2 rounded-full text-white hover:bg-white/30 transition-all text-sm" %>
+        <%= button_to "Delete", review_path(@review), method: :delete,
+            data: { turbo_confirm: "Are you sure?" },
+            class: "glass-button px-4 py-2 rounded-full text-white hover:bg-white/30 transition-all text-sm" %>
+      <% end %>
+    </div>
+  </div>
+</div>

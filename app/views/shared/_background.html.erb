@@ -1,0 +1,9 @@
+<%
+  image = local_assigns.fetch(:image, 'main-background.jpg')
+  overlay_opacity = local_assigns.fetch(:overlay_opacity, 20)
+%>
+
+<!-- Background -->
+<div class="fixed inset-0 w-full h-full bg-center bg-cover -z-10"
+     style="background-image: url('<%= asset_path(image) %>');"></div>
+<div class="fixed inset-0 bg-black/<%= overlay_opacity %> -z-10"></div>

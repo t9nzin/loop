@@ -1,0 +1,12 @@
+<div class="max-w-4xl mx-auto my-8 px-4 text-white">
+  <h1 class="text-3xl font-regular mb-8 text-center text-white">Frequently Asked Questions</h1>
+
+  <div class="space-y-6">
+    <% @faqs.each do |faq| %>
+      <div class="glass-card shadow-md rounded-lg p-6 text-white">
+        <h2 class="text-xl font-semibold mb-2 text-white"><%= faq[:question] %></h2>
+        <p class="text-white"><%= faq[:answer] %></p>
+      </div>
+    <% end %>
+  </div>
+</div>

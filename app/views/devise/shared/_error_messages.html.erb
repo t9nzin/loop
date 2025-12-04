@@ -1,0 +1,14 @@
+<% if resource.errors.any? %>
+  <div id="error_explanation" class="mb-4" data-turbo-cache="false">
+    <ul class="space-y-1">
+      <% resource.errors.full_messages.each do |message| %>
+        <li class="flex items-center text-white">
+          <svg class="w-4 h-4 mr-2 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M12 2a10 10 0 100 20 10 10 0 000-20z"/>
+          </svg>
+          <span><%= message %></span>
+        </li>
+      <% end %>
+    </ul>
+  </div>
+<% end %>

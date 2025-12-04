@@ -1,0 +1,23 @@
+<div class="relative z-10 container mx-auto px-4 py-8">
+  <h1 class="text-4xl font-light text-white mb-6">
+    <% if params[:query].present? %>
+      Search results for "<%= params[:query] %>"
+    <% else %>
+      All Anime
+    <% end %>
+  </h1>
+
+  <% if @animes.any? %>
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 mb-8">
+      <%= render partial: "anime_card", collection: @animes, as: :anime %>
+    </div>
+
+    <div class="flex justify-center">
+      <%== pagy_nav(@pagy) if @pagy.pages > 1 %>
+    </div>
+  <% else %>
+    <%= render "shared/empty_state",
+               message: "No anime found",
+               icon_path: "M7 4v16M17 4v16M3 8h4m10 0h4M3 12h18M3 16h4m10 0h4M4 20h16a1 1 0 001-1V5a1 1 0 00-1-1H4a1 1 0 00-1 1v14a1 1 0 001 1z" %>
+  <% end %>
+</div>
