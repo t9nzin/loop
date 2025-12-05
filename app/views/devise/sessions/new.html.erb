@@ -1,16 +1,25 @@
 <div class="fixed inset-0 overflow-hidden">
-  <!-- Content -->
   <div class="relative z-10 flex flex-col items-center justify-center h-screen px-4 py-12">
     
-    <!-- Logo -->
     <%= render "shared/logo" %>
 
-    <!-- Login Card -->
     <div class="glass-card rounded-3xl p-8 w-full max-w-md">
       <h2 class="text-3xl font-light text-white text-center mb-2">Welcome Back</h2>
       <p class="text-white/70 text-center mb-6">Continue your anime journey</p>
 
       <%= form_for(resource, as: resource_name, url: session_path(resource_name), html: { class: "space-y-4" }) do |f| %>
+
+        <% if alert %>
+          <div class="text-white">
+            <div class="flex items-center">
+              <svg class="w-4 h-4 mr-2 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M12 2a10 10 0 100 20 10 10 0 000-20z"/>
+              </svg>
+              <span><%= alert %></span>
+            </div>
+          </div>
+        <% end %>
+
         <div>
           <%= f.label :email, class: "block text-white/90 text-sm mb-2" %>
           <%= f.email_field :email, autofocus: true, autocomplete: "email", required: true,
@@ -35,7 +44,6 @@
         <%= f.submit "Log In", class: "glass-button w-full px-6 py-3 rounded-lg text-white font-medium hover:bg-white/30 transition-all cursor-pointer" %>
       <% end %>
 
-      <!-- Signup Link -->
       <p class="text-center text-white/70 text-sm mt-6">
         Don't have an account? 
         <%= link_to "Sign up", new_user_registration_path, class: "text-white font-medium hover:underline" %>
