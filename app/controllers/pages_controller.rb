@@ -8,10 +8,13 @@ class PagesController < ApplicationController
 
   def home
     if user_signed_in?
-      @watchlisted_animes = current_user.watchlisted_animes
-      @watchlisted_anime_ids = current_user.watchlists.pluck(:anime_id).to_set
-      @favorited_animes = current_user.favorited_animes
-      @favorited_anime_ids = current_user.favorites.pluck(:anime_id).to_set
+      # Load animes in a single query (through association)
+      @watchlisted_animes = current_user.watchlisted_animes.to_a
+      @favorited_animes = current_user.favorited_animes.to_a
+
+      # Extract IDs from already-loaded objects (no additional queries)
+      @watchlisted_anime_ids = @watchlisted_animes.map(&:id).to_set
+      @favorited_anime_ids = @favorited_animes.map(&:id).to_set
     else
       @watchlisted_animes = []
       @watchlisted_anime_ids = Set.new
