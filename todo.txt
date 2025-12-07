@@ -1,9 +1,8 @@
 TODO
 [] Add email verification to sign-ups (change to sendgrid later)
 [] Fix slow loading between pages 
+[] Clean up code 
 
-
-LATER TODO
 [] Add a recommendation engine based on watch list and favorites 
 
 | HTTP Verb | Path             | Controller Action | Named Route            |

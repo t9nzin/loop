@@ -4,7 +4,7 @@ class ReviewsController < ApplicationController
   before_action :authorize_user!, only: [ :edit, :update, :destroy ]
 
   def index
-    @reviews = Review.all
+    @reviews = Review.includes(:anime, :user).all
   end
 
   def show
@@ -42,7 +42,7 @@ class ReviewsController < ApplicationController
   private
 
   def set_review
-    @review = Review.find(params[:id])
+    @review = Review.includes(:anime, :user).find(params[:id])
   end
 
   def authorize_user!
