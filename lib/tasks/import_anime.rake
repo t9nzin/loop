@@ -114,6 +114,84 @@ namespace :anime do
     Rake::Task["anime:import"].invoke(100)
   end
 
+  desc "Migrate existing anime from cover_url to Active Storage"
+  task :migrate_to_active_storage, [:limit] => :environment do |t, args|
+    limit = args[:limit]&.to_i # Optional limit for testing
+
+    puts "🔄 Starting migration of anime images to Active Storage..."
+    puts "📊 Finding anime with cover_url but no Active Storage attachment...\n\n"
+
+    # Find anime that have cover_url but no active storage attachment
+    anime_to_migrate = Anime.where.not(cover_url: nil).select do |anime|
+      !anime.cover_image.attached?
+    end
+
+    total = limit ? [anime_to_migrate.count, limit].min : anime_to_migrate.count
+
+    if total == 0
+      puts "✅ All anime already have Active Storage attachments!"
+      next
+    end
+
+    puts "Found #{anime_to_migrate.count} anime to migrate"
+    puts "Will migrate: #{total} anime"
+    puts "⏱️  Estimated time: ~#{(total * 0.4).round(1)} minutes\n\n"
+
+    migrated_count = 0
+    skipped_count = 0
+    error_count = 0
+
+    anime_to_migrate.first(total).each do |anime|
+      begin
+        print "Processing: #{anime.title} (#{anime.id})... "
+
+        # Skip if already has attachment (safety check)
+        if anime.cover_image.attached?
+          puts "⏭️  Already has attachment"
+          skipped_count += 1
+          next
+        end
+
+        # Download image from cover_url
+        if anime.cover_url.present?
+          downloaded_image = URI.open(anime.cover_url)
+
+          # Attach to Active Storage
+          anime.cover_image.attach(
+            io: downloaded_image,
+            filename: "#{anime.mal_id}_cover.jpg",
+            content_type: "image/jpeg"
+          )
+
+          puts "✅ Migrated (#{migrated_count + 1}/#{total})"
+          migrated_count += 1
+        else
+          puts "⚠️  No cover_url"
+          skipped_count += 1
+        end
+
+        # Small delay to be respectful to CDN
+        sleep(0.1)
+      rescue => e
+        puts "❌ Error: #{e.message}"
+        error_count += 1
+      end
+    end
+
+    puts "\n" + "="*50
+    puts "✨ Migration complete!"
+    puts "📊 Migrated: #{migrated_count}"
+    puts "⏭️  Skipped: #{skipped_count}"
+    puts "❌ Errors: #{error_count}"
+    puts "="*50
+    puts "\n💡 Tip: Run again to retry any errors"
+  end
+
+  desc "Migrate a small sample (10 anime) for testing"
+  task migrate_sample: :environment do
+    Rake::Task["anime:migrate_to_active_storage"].invoke(10)
+  end
+
   private
 
   def parse_date(date_string)
