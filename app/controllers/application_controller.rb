@@ -1,10 +1,9 @@
 require 'ostruct'
 
 class ApplicationController < ActionController::Base
-  # Only allow modern browsers supporting webp images, web push, badges, import maps, CSS nesting, and CSS :has.
   allow_browser versions: :modern
 
-  # Changes to the importmap will invalidate the etag for HTML responses
+  # changes to the importmap will invalidate the etag for HTML responses
   stale_when_importmap_changes
 
   def after_sign_in_path_for(resource)
@@ -43,23 +42,23 @@ class ApplicationController < ActionController::Base
 
     series = []
 
-    # Always show first page
+    # always show first page
     series << 1
 
-    # Calculate range around current page
+    # calculate range around current page
     range_start = [current - 2, 2].max
     range_end = [current + 2, total - 1].min
 
-    # Add gap if needed
+    # add gap if needed
     series << "..." if range_start > 2
 
-    # Add pages around current
+    # add pages around current
     (range_start..range_end).each { |i| series << i }
 
-    # Add gap if needed
+    # add gap if needed
     series << "..." if range_end < total - 1
 
-    # Always show last page if there is more than 1 page
+    # always show last page if there is more than 1 page
     series << total if total > 1
 
     series.uniq

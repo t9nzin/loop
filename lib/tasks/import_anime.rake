@@ -1,3 +1,5 @@
+require 'open-uri'
+
 namespace :anime do
   desc "Import anime from Jikan API"
   task :import, [:limit] => :environment do |t, args|
@@ -53,9 +55,10 @@ namespace :anime do
           end
 
           primary_genre = genres_array.first || "Unknown"
+          image_url = anime_data.dig("images", "jpg", "large_image_url")
 
           # Create anime record
-          Anime.create!(
+          anime = Anime.create!(
             mal_id: mal_id,
             title: anime_data["title"],
             synopsis: anime_data["synopsis"],
@@ -63,10 +66,24 @@ namespace :anime do
             episodes: anime_data["episodes"],
             status: anime_data["status"],
             aired_from: parse_date(anime_data.dig("aired", "from")),
-            cover_url: anime_data.dig("images", "jpg", "large_image_url"),
+            cover_url: image_url, # Keep as fallback
             genre: primary_genre,
             genres: genres_array.join(", ")
           )
+
+          # Download and attach the cover image using Active Storage
+          if image_url.present?
+            begin
+              downloaded_image = URI.open(image_url)
+              anime.cover_image.attach(
+                io: downloaded_image,
+                filename: "#{anime.mal_id}_cover.jpg",
+                content_type: "image/jpeg"
+              )
+            rescue => e
+              puts "  ⚠️  Failed to download image for #{anime.title}: #{e.message}"
+            end
+          end
 
           imported_count += 1
           print "✅ Imported: #{anime_data['title']} (#{imported_count}/#{limit})\n"

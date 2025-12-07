@@ -1,8 +1,11 @@
 class Anime < ApplicationRecord
-    has_many :reviews, dependent: :destroy # dependent destroy -> when you delete an anime, Rails will also delete all its reviews automatically
+    has_many :reviews, dependent: :destroy
     has_many :watchlists, dependent: :destroy
     has_many :favorites, dependent: :destroy
     has_many :users, through: :watchlists
+
+    # Active Storage attachment for cover image
+    has_one_attached :cover_image
 
     before_save :set_primary_genre
 
@@ -32,7 +35,7 @@ class Anime < ApplicationRecord
 
     def set_primary_genre
         if genres.present? && genres.is_a?(String)
-            self.genre = genres.split(',').first.strip
+            self.genre = genres.split(",").first.strip
         end
     end
 end

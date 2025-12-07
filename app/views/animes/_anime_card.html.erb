@@ -2,7 +2,9 @@
   <%= link_to anime_path(anime), class: "block h-full" do %>
     <div class="glass-card rounded-3xl p-4 h-full flex flex-col transition-all">
       <div class="relative mb-4">
-        <% if anime.cover_url.present? %>
+        <% if anime.cover_image.attached? %>
+          <%= image_tag anime.cover_image, class: "w-full h-40 object-cover rounded-lg flex-shrink-0" %>
+        <% elsif anime.cover_url.present? %>
           <%= image_tag anime.cover_url, class: "w-full h-40 object-cover rounded-lg flex-shrink-0" %>
         <% end %>
 

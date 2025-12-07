@@ -1,6 +1,8 @@
 <%= link_to review_path(review), class: "block h-full hover-jump" do %>
   <div class="glass-card rounded-3xl p-4 h-full flex flex-col hover:shadow-lg transition-all">
-    <% if review.anime.cover_url.present? %>
+    <% if review.anime.cover_image.attached? %>
+      <%= image_tag review.anime.cover_image, class: "w-full h-40 object-cover rounded-lg mb-4 flex-shrink-0" %>
+    <% elsif review.anime.cover_url.present? %>
       <%= image_tag review.anime.cover_url, class: "w-full h-40 object-cover rounded-lg mb-4 flex-shrink-0" %>
     <% end %>
 

@@ -38,14 +38,14 @@ module ApplicationHelper
 
     html = %(<nav class="pagy-nav flex justify-center gap-2 my-8" role="navigation">)
 
-    # Previous button
+    # previous button
     if pagy.prev
       html << link_to("← Prev", url_for(page: pagy.prev), class: "glass-button px-4 py-2 rounded-lg text-white hover:bg-white/30 transition-all")
     else
       html << %(<span class="px-4 py-2 rounded-lg text-white/30 cursor-not-allowed">← Prev</span>)
     end
 
-    # Page numbers
+    # page numbers
     pagy.series.each do |item|
       case item
       when Integer
@@ -59,7 +59,7 @@ module ApplicationHelper
       end
     end
 
-    # Next button
+    # next button
     if pagy.next
       html << link_to("Next →", url_for(page: pagy.next), class: "glass-button px-4 py-2 rounded-lg text-white hover:bg-white/30 transition-all")
     else

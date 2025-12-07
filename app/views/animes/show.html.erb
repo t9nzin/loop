@@ -1,5 +1,9 @@
 <div class="max-w-2xl mx-auto my-8 p-6 glass-card shadow-md rounded-lg">
-  <% if @anime.cover_url.present? %>
+  <% if @anime.cover_image.attached? %>
+    <div class="flex justify-center mb-4">
+      <%= image_tag @anime.cover_image, class: "w-32 h-48 object-cover rounded shadow" %>
+    </div>
+  <% elsif @anime.cover_url.present? %>
     <div class="flex justify-center mb-4">
       <%= image_tag @anime.cover_url, class: "w-32 h-48 object-cover rounded shadow" %>
     </div>
