@@ -13,12 +13,11 @@ Rails.application.routes.draw do
   resources :animes do
     collection do
       get :genre
-      get :search
     end
-    resource :watchlist, only: [:create, :destroy]
-    resource :favorite, only: [:create, :destroy]
+    resource :watchlist, only: [ :create, :destroy ]
+    resource :favorite, only: [ :create, :destroy ]
   end
 
-  get 'home', to: 'pages#home'
-  get 'faq', to: 'pages#faq'
+  get "home", to: "pages#home"
+  get "faq", to: "pages#faq"
 end
