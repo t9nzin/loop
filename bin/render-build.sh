@@ -9,4 +9,4 @@ bundle exec rails db:migrate
 
 # One-time migration: Migrate anime images to Active Storage/S3
 # TODO: Remove this line after first successful deploy
-bundle exec rails "anime:migrate_to_active_storage[100]"
+bundle exec rails anime:migrate_to_active_storage
