@@ -1,4 +1,4 @@
-# loop
+# loop ∞
 
 <img src="loop-demo.gif" alt="preview" width="800">
 
