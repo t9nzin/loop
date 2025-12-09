@@ -59,18 +59,9 @@ Rails.application.configure do
   # Update this with your actual production domain
   config.action_mailer.default_url_options = { host: ENV.fetch("MAILER_HOST", "example.com") }
 
-  # Resend SMTP configuration
-  config.action_mailer.delivery_method = :smtp
+  # Resend HTTP API configuration
+  config.action_mailer.delivery_method = :resend
   config.action_mailer.perform_deliveries = true
-  config.action_mailer.smtp_settings = {
-    user_name: "resend",
-    password: ENV["RESEND_API_KEY"],
-    address: "smtp.resend.com",
-    port: 465,
-    authentication: :plain,
-    ssl: true,
-    tls: true
-  }
 
   # Enable locale fallbacks for I18n (makes lookups for any locale fall back to
   # the I18n.default_locale when a translation cannot be found).
