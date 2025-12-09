@@ -1,6 +1,9 @@
 # loop
 
-Source code for [loop](https://loop-9vr0.onrender.com/): a fun anime tracking and recommendation platform built with Ruby on Rails. Discover, track, and get personalized recommendations for your favorite anime.
+<img src="loop-demo.gif" alt="preview" width="800">
+
+
+Source code for [loop](https://loop-9vr0.onrender.com/): a fun anime tracking and recommendation platform built with Ruby on Rails. Discover, track, and get personalized recommendations for your favorite anime. You can try the live demo [here](https://loop-9vr0.onrender.com/) (may take about ~50 seconds to start due to cold starts on Render’s free tier). 
 
 ## Features
 
