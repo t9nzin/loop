@@ -3,6 +3,7 @@ class Anime < ApplicationRecord
     has_many :watchlists, dependent: :destroy
     has_many :favorites, dependent: :destroy
     has_many :users, through: :watchlists
+    has_many :recommendations, dependent: :destroy
 
     # Active Storage attachment for cover image
     has_one_attached :cover_image
@@ -29,6 +30,19 @@ class Anime < ApplicationRecord
     # search by title (case-insensitive)
     scope :search_title, ->(query) {
         where("title ILIKE ?", "%#{query}%") if query.present?
+    }
+
+    # popular anime scope for cold start recommendations
+    scope :popular, -> {
+        where("score IS NOT NULL")
+            .order(score: :desc)
+    }
+
+    # by genre with score threshold
+    scope :quality_with_genre, ->(genre, min_score = 7.0) {
+        where(genre: genre)
+            .where("score >= ?", min_score)
+            .order(score: :desc)
     }
 
     private

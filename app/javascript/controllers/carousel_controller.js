@@ -9,19 +9,31 @@ export default class extends Controller {
   }
 
   scrollPrev() {
-    const scrollAmount = this.containerTarget.offsetWidth * 0.8
-    this.containerTarget.scrollBy({
-      left: -scrollAmount,
-      behavior: 'smooth'
-    })
+    // Scroll by exactly 4 cards width
+    const card = this.containerTarget.querySelector('.flex-none')
+    if (card) {
+      const cardWidth = card.offsetWidth
+      const gap = 24 // gap-6 = 24px
+      const scrollAmount = (cardWidth + gap) * 4
+      this.containerTarget.scrollBy({
+        left: -scrollAmount,
+        behavior: 'smooth'
+      })
+    }
   }
 
   scrollNext() {
-    const scrollAmount = this.containerTarget.offsetWidth * 0.8
-    this.containerTarget.scrollBy({
-      left: scrollAmount,
-      behavior: 'smooth'
-    })
+    // Scroll by exactly 4 cards width
+    const card = this.containerTarget.querySelector('.flex-none')
+    if (card) {
+      const cardWidth = card.offsetWidth
+      const gap = 24 // gap-6 = 24px
+      const scrollAmount = (cardWidth + gap) * 4
+      this.containerTarget.scrollBy({
+        left: scrollAmount,
+        behavior: 'smooth'
+      })
+    }
   }
 
   updateButtons() {

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2025_12_07_210352) do
+ActiveRecord::Schema[8.1].define(version: 2025_12_08_220848) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -55,7 +55,9 @@ ActiveRecord::Schema[8.1].define(version: 2025_12_07_210352) do
     t.text "synopsis"
     t.string "title"
     t.datetime "updated_at", null: false
+    t.index ["genre"], name: "index_animes_on_genre"
     t.index ["mal_id"], name: "index_animes_on_mal_id", unique: true
+    t.index ["score"], name: "index_animes_on_score"
   end
 
   create_table "favorites", force: :cascade do |t|
@@ -64,8 +66,26 @@ ActiveRecord::Schema[8.1].define(version: 2025_12_07_210352) do
     t.datetime "updated_at", null: false
     t.bigint "user_id", null: false
     t.index ["anime_id"], name: "index_favorites_on_anime_id"
+    t.index ["created_at"], name: "index_favorites_on_created_at"
     t.index ["user_id", "anime_id"], name: "index_favorites_on_user_id_and_anime_id", unique: true
     t.index ["user_id"], name: "index_favorites_on_user_id"
+  end
+
+  create_table "recommendations", force: :cascade do |t|
+    t.bigint "anime_id", null: false
+    t.datetime "computed_at", null: false
+    t.datetime "created_at", null: false
+    t.integer "rank", null: false
+    t.decimal "score", precision: 10, scale: 6, null: false
+    t.jsonb "score_breakdown", default: {}
+    t.datetime "updated_at", null: false
+    t.bigint "user_id", null: false
+    t.index ["anime_id"], name: "index_recommendations_on_anime_id"
+    t.index ["computed_at"], name: "index_recommendations_on_computed_at"
+    t.index ["user_id", "anime_id"], name: "index_recommendations_on_user_id_and_anime_id", unique: true
+    t.index ["user_id", "rank"], name: "index_recommendations_on_user_id_and_rank", unique: true
+    t.index ["user_id", "score"], name: "index_recommendations_on_user_id_and_score", order: { score: :desc }
+    t.index ["user_id"], name: "index_recommendations_on_user_id"
   end
 
   create_table "reviews", force: :cascade do |t|
@@ -76,6 +96,8 @@ ActiveRecord::Schema[8.1].define(version: 2025_12_07_210352) do
     t.datetime "updated_at", null: false
     t.integer "user_id", null: false
     t.index ["anime_id"], name: "index_reviews_on_anime_id"
+    t.index ["created_at"], name: "index_reviews_on_created_at"
+    t.index ["user_id", "rating"], name: "index_reviews_on_user_id_and_rating"
     t.index ["user_id"], name: "index_reviews_on_user_id"
   end
 
@@ -102,6 +124,7 @@ ActiveRecord::Schema[8.1].define(version: 2025_12_07_210352) do
     t.datetime "updated_at", null: false
     t.bigint "user_id", null: false
     t.index ["anime_id"], name: "index_watchlists_on_anime_id"
+    t.index ["created_at"], name: "index_watchlists_on_created_at"
     t.index ["user_id", "anime_id"], name: "index_watchlists_on_user_id_and_anime_id", unique: true
     t.index ["user_id"], name: "index_watchlists_on_user_id"
   end
@@ -110,6 +133,8 @@ ActiveRecord::Schema[8.1].define(version: 2025_12_07_210352) do
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
   add_foreign_key "favorites", "animes"
   add_foreign_key "favorites", "users"
+  add_foreign_key "recommendations", "animes"
+  add_foreign_key "recommendations", "users"
   add_foreign_key "reviews", "animes"
   add_foreign_key "reviews", "users"
   add_foreign_key "watchlists", "animes"

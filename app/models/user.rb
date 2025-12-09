@@ -7,8 +7,11 @@ class User < ApplicationRecord
   has_many :watchlisted_animes, through: :watchlists, source: :anime
   has_many :favorites, dependent: :destroy
   has_many :favorited_animes, through: :favorites, source: :anime
+  has_many :recommendations, dependent: :destroy
+  has_many :recommended_animes, through: :recommendations, source: :anime
 
   after_create :seed_watchlist_and_favorites
+  after_create :schedule_initial_recommendations
 
   # populate watchlist / favorites with seeds
   SEED_ANIME_MAL_IDS = [
@@ -42,5 +45,11 @@ class User < ApplicationRecord
     end
   rescue => e
     Rails.logger.error("Failed to seed watchlist/favorites for user #{id}: #{e.message}")
+  end
+
+  def schedule_initial_recommendations
+    # Schedule job to run after seeding completes
+    # Delay by 10 seconds to allow seeding to finish
+    GenerateRecommendationsJob.set(wait: 10.seconds).perform_later(id)
   end
 end

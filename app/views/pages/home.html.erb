@@ -1,13 +1,58 @@
 <div class="relative z-10 container mx-auto px-4 py-8">
+  <!-- RECOMMENDED FOR YOU SECTION -->
+  <% if user_signed_in? && @recommended_animes.present? %>
+    <div class="mb-8">
+      <div class="flex justify-between items-center mb-4 px-12">
+        <h2 class="text-3xl font-light text-white">Recommended For You</h2>
+        <span class="text-white/60 text-sm flex items-center gap-2">
+          <svg class="w-5 h-5 inline-block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+          </svg>
+          Based on your favorites & watchlist
+        </span>
+      </div>
+
+      <% if @recommended_animes.size >= 5 %>
+        <!-- Carousel view for 5+ items -->
+        <div data-controller="carousel" class="relative px-12">
+          <button data-carousel-target="prevButton" data-action="click->carousel#scrollPrev" class="absolute left-0 top-1/2 -translate-y-1/2 z-10 glass-button p-3 rounded-full hover:bg-white/30 transition-all">
+            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+            </svg>
+          </button>
+
+          <div data-carousel-target="container" class="flex gap-6 overflow-x-scroll scroll-smooth scrollbar-hide" style="scroll-snap-type: x mandatory;">
+            <% @recommended_animes.each_with_index do |anime, index| %>
+              <div class="flex-none" style="width: calc(25% - 18px); <%= 'scroll-snap-align: start;' if index % 4 == 0 %>">
+                <%= render "animes/anime_card", anime: anime %>
+              </div>
+            <% end %>
+          </div>
+
+          <button data-carousel-target="nextButton" data-action="click->carousel#scrollNext" class="absolute right-0 top-1/2 -translate-y-1/2 z-10 glass-button p-3 rounded-full hover:bg-white/30 transition-all">
+            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+            </svg>
+          </button>
+        </div>
+      <% else %>
+        <!-- Grid view for 4 or fewer items -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 px-12">
+          <%= render partial: "animes/anime_card", collection: @recommended_animes, as: :anime %>
+        </div>
+      <% end %>
+    </div>
+  <% end %>
+
   <!-- Watchlist Section -->
   <div class="mb-8">
-    <h2 class="text-3xl font-light text-white mb-4">My Watchlist</h2>
+    <h2 class="text-3xl font-light text-white mb-4 px-12">My Watchlist</h2>
 
     <% if user_signed_in? %>
       <% if @watchlisted_animes.any? %>
         <% if @watchlisted_animes.size >= 5 %>
           <!-- Carousel view for more than 4 items -->
-          <div data-controller="carousel" class="relative">
+          <div data-controller="carousel" class="relative px-12">
             <!-- Previous Arrow -->
             <button data-carousel-target="prevButton" data-action="click->carousel#scrollPrev" class="absolute left-0 top-1/2 -translate-y-1/2 z-10 glass-button p-3 rounded-full hover:bg-white/30 transition-all">
               <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -16,9 +61,9 @@
             </button>
 
             <!-- Carousel Container -->
-            <div data-carousel-target="container" class="flex gap-6 overflow-x-auto scroll-smooth scrollbar-hide px-12">
-              <% @watchlisted_animes.each do |anime| %>
-                <div class="flex-none w-[calc(25%-1.125rem)]" style="min-width: 250px; max-width: 300px;">
+            <div data-carousel-target="container" class="flex gap-6 overflow-x-scroll scroll-smooth scrollbar-hide" style="scroll-snap-type: x mandatory;">
+              <% @watchlisted_animes.each_with_index do |anime, index| %>
+                <div class="flex-none" style="width: calc(25% - 18px); <%= 'scroll-snap-align: start;' if index % 4 == 0 %>">
                   <%= render "animes/anime_card", anime: anime %>
                 </div>
               <% end %>
@@ -33,7 +78,7 @@
           </div>
         <% else %>
           <!-- Grid view for 4 or fewer items -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+          <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 px-12">
             <%= render partial: "animes/anime_card", collection: @watchlisted_animes, as: :anime %>
           </div>
         <% end %>
@@ -56,13 +101,13 @@
 
   <!-- Favorites Section -->
   <div class="mb-8">
-    <h2 class="text-3xl font-light text-white mb-4">Favourites</h2>
+    <h2 class="text-3xl font-light text-white mb-4 px-12">Favourites</h2>
 
     <% if user_signed_in? %>
       <% if @favorited_animes.any? %>
         <% if @favorited_animes.size >= 5 %>
           <!-- Carousel view for more than 4 items -->
-          <div data-controller="carousel" class="relative">
+          <div data-controller="carousel" class="relative px-12">
             <!-- Previous Arrow -->
             <button data-carousel-target="prevButton" data-action="click->carousel#scrollPrev" class="absolute left-0 top-1/2 -translate-y-1/2 z-10 glass-button p-3 rounded-full hover:bg-white/30 transition-all">
               <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -71,9 +116,9 @@
             </button>
 
             <!-- Carousel Container -->
-            <div data-carousel-target="container" class="flex gap-6 overflow-x-auto scroll-smooth scrollbar-hide px-12">
-              <% @favorited_animes.each do |anime| %>
-                <div class="flex-none w-[calc(25%-1.125rem)]" style="min-width: 250px; max-width: 300px;">
+            <div data-carousel-target="container" class="flex gap-6 overflow-x-scroll scroll-smooth scrollbar-hide" style="scroll-snap-type: x mandatory;">
+              <% @favorited_animes.each_with_index do |anime, index| %>
+                <div class="flex-none" style="width: calc(25% - 18px); <%= 'scroll-snap-align: start;' if index % 4 == 0 %>">
                   <%= render "animes/anime_card", anime: anime %>
                 </div>
               <% end %>
@@ -88,7 +133,7 @@
           </div>
         <% else %>
           <!-- Grid view for 4 or fewer items -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+          <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 px-12">
             <%= render partial: "animes/anime_card", collection: @favorited_animes, as: :anime %>
           </div>
         <% end %>
