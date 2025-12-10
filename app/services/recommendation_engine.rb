@@ -173,7 +173,7 @@ class RecommendationEngine
   end
 
   def calculate_recency_boost(primary_genre)
-    recent_favorites = @user.favorites.where("favorites.created_at > ?", 30.days.ago)
+    recent_favorites = @user.favorites.where("created_at > ?", 30.days.ago)
     recent_genre_anime = recent_favorites.joins(:anime).where(animes: { genre: primary_genre })
 
     recent_genre_anime.exists? ? 1.2 : 1.0
