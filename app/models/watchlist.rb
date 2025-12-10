@@ -7,11 +7,12 @@ class Watchlist < ApplicationRecord
   private
 
   def schedule_recommendation_update
-    # Debounce: Only schedule if last update was > 1 hour ago
-    last_update = user.recommendations.maximum(:computed_at)
+    # # Debounce: Only schedule if last update was > 1 hour ago
+    # last_update = user.recommendations.maximum(:computed_at)
 
-    if last_update.nil? || last_update < 1.hour.ago
-      GenerateRecommendationsJob.perform_later(user.id)
-    end
+    # if last_update.nil? || last_update < 1.hour.ago
+    #   GenerateRecommendationsJob.perform_later(user.id)
+    # end
+    GenerateRecommendationsJob.perform_later(user.id)
   end
 end
