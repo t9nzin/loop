@@ -17,9 +17,11 @@ class RecommendationEngine
     @user_anime_ids = compute_user_anime_ids
   end
 
-  # Main entry point
+  # main entry point
   def generate_recommendations
-    return generate_cold_start_recommendations if cold_start_user?
+    # cold start problem -- for new users w/ fewer than 2 favorites/wl items,
+    # take the generate_cold_start_recommendations short cut
+    # return generate_cold_start_recommendations if cold_start_user?
 
     candidate_anime = fetch_candidate_anime
     scored_anime = score_all_candidates(candidate_anime)
@@ -29,42 +31,44 @@ class RecommendationEngine
 
   private
 
-  def cold_start_user?
-    @user_anime_ids.size < MIN_USER_DATA_THRESHOLD
-  end
+  # def cold_start_user?
+  #   @user_anime_ids.size < MIN_USER_DATA_THRESHOLD
+  # end
 
   def compute_user_anime_ids
     (@user.favorited_anime_ids + @user.watchlisted_anime_ids).uniq
   end
 
-  def generate_cold_start_recommendations
-    # Return top anime by MAL score, excluding already watched
-    popular_anime = Anime.popular
-                        .where.not(id: @user_anime_ids)
-                        .limit(COLD_START_LIMIT)
-                        .to_a
+  # def generate_cold_start_recommendations
+  #   # returns top 15 popular anime by MAL score
+  #   # excludes anything already on their watchlist
+  #   # stores with a simple popularity-based score
+  #   popular_anime = Anime.popular
+  #                       .where.not(id: @user_anime_ids)
+  #                       .limit(COLD_START_LIMIT)
+  #                       .to_a
 
-    save_cold_start_recommendations(popular_anime)
-  end
+  #   save_cold_start_recommendations(popular_anime)
+  # end
 
-  def save_cold_start_recommendations(anime_list)
-    Recommendation.transaction do
-      # Delete old recommendations
-      @user.recommendations.destroy_all
+  # def save_cold_start_recommendations(anime_list)
+  #   Recommendation.transaction do
+  #     # Delete old recommendations
+  #     @user.recommendations.destroy_all
 
-      # Insert new recommendations
-      anime_list.each_with_index do |anime, index|
-        Recommendation.create!(
-          user: @user,
-          anime: anime,
-          score: (anime.score || 5.0) * 10,  # Convert MAL 0-10 to our 0-100
-          rank: index + 1,
-          score_breakdown: { popularity: 1.0, genre: 0, collaborative: 0, rating: 0 },
-          computed_at: Time.current
-        )
-      end
-    end
-  end
+  #     # Insert new recommendations
+  #     anime_list.each_with_index do |anime, index|
+  #       Recommendation.create!(
+  #         user: @user,
+  #         anime: anime,
+  #         score: (anime.score || 5.0) * 10,  # Convert MAL 0-10 to our 0-100
+  #         rank: index + 1,
+  #         score_breakdown: { popularity: 1.0, genre: 0, collaborative: 0, rating: 0 },
+  #         computed_at: Time.current
+  #       )
+  #     end
+  #   end
+  # end
 
   def fetch_candidate_anime
     # Combine multiple strategies
@@ -121,7 +125,7 @@ class RecommendationEngine
   def find_similar_users
     return [] if @user_anime_ids.empty?
 
-    min_overlap = [3, (@user_anime_ids.size * 0.2).ceil].max
+    min_overlap = [ 3, (@user_anime_ids.size * 0.2).ceil ].max
 
     User.joins(:favorites)
         .where(favorites: { anime_id: @user_anime_ids })
@@ -212,12 +216,12 @@ class RecommendationEngine
 
     # Calculate difference
     rating_difference = (anime_score_normalized - avg_user_rating).abs
-    rating_score = [1.0 - (rating_difference / 5.0), 0].max
+    rating_score = [ 1.0 - (rating_difference / 5.0), 0 ].max
 
     # Boost if user rates highly AND anime has high score
     if avg_user_rating >= 4.0 && anime.score.to_f >= 8.0
       rating_score *= 1.3
-      rating_score = [rating_score, 1.0].min  # Cap at 1.0
+      rating_score = [ rating_score, 1.0 ].min  # Cap at 1.0
     end
 
     rating_score
@@ -232,7 +236,7 @@ class RecommendationEngine
     # Boost recent anime (last 2 years)
     if anime.aired_from && anime.aired_from >= 2.years.ago
       popularity_score *= 1.15
-      popularity_score = [popularity_score, 1.0].min  # Cap at 1.0
+      popularity_score = [ popularity_score, 1.0 ].min  # Cap at 1.0
     end
 
     # Slight penalty for very old anime (> 10 years) unless user prefers classics
