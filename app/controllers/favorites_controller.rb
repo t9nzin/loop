@@ -6,7 +6,7 @@ class FavoritesController < ApplicationController
     # rails association method that creates a new associated
     # object without saving it to the database yet
     # anime_id -> set to @anime.id
-    # saving a new favorite anime 
+    # saving a new favorite anime
     @favorite = current_user.favorites.build(anime: @anime)
     @favorite.save
 

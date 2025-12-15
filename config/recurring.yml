@@ -1,0 +1,15 @@
+# Recurring jobs configuration for Solid Queue
+# See: https://github.com/basecamp/solid_queue#recurring-tasks
+
+production:
+  generate_recommendations:
+    class: BulkGenerateRecommendationsJob
+    schedule: every hour
+
+development:
+  generate_recommendations:
+    class: BulkGenerateRecommendationsJob
+    schedule: every hour
+
+test:
+  # No recurring jobs in test environment

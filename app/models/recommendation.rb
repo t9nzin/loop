@@ -2,6 +2,9 @@ class Recommendation < ApplicationRecord
   belongs_to :user
   belongs_to :anime
 
+  # Ensure score_breakdown values are stored as floats
+  attribute :score_breakdown, :jsonb, default: {}
+
   validates :score, presence: true, numericality: { greater_than_or_equal_to: 0, less_than_or_equal_to: 100 }
   validates :rank, presence: true, numericality: { greater_than: 0 }
   validates :computed_at, presence: true
