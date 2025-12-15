@@ -36,12 +36,11 @@ class PagesController < ApplicationController
   def load_recommendations
     # Check if recommendations exist and are fresh
     if Recommendation.fresh_for_user?(current_user)
-      # Load cached recommendations
-      @recommended_animes = current_user.recommended_animes
-                                       .joins(:recommendations)
-                                       .where(recommendations: { user_id: current_user.id })
-                                       .merge(Recommendation.top(12))  # Show top 12
-                                       .to_a
+      # Load top 12 recommendations with anime preloaded
+      recommendations = current_user.recommendations
+                                   .includes(:anime)
+                                   .top(12)
+      @recommended_animes = recommendations.map(&:anime)
     else
       # Recommendations stale or don't exist - show cold start
       @recommended_animes = load_cold_start_recommendations

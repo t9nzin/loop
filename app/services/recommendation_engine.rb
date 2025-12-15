@@ -48,9 +48,9 @@ class RecommendationEngine
     collab_candidates = fetch_collaborative_candidates
     popular_candidates = fetch_popular_candidates
 
-    # combine and deduplicate
+    # combine and deduplicate by anime ID
     (genre_candidates + collab_candidates + popular_candidates)
-      .uniq
+      .uniq(&:id)
       # filter out anime alr in the user's anime list
       .reject { |anime| @user_anime_ids.include?(anime.id) }
       # grab first CANDIDATE_LIMIT items
